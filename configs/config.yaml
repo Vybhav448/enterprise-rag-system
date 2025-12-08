@@ -1,0 +1,43 @@
+# enterprise-rag-system/configs/config.yaml
+models:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  embedding_batch_size: 64
+  embedding_device: cpu
+  llm_model: google/flan-t5-base
+  llm_task: text2text-generation
+  llm_max_new_tokens: 512
+  llm_temperature: 0.2
+  llm_stream: true
+
+chunking:
+  strategy: semantic
+  fixed_token_size: 512
+  fixed_overlap: 64
+  max_chars: 2000
+  min_chars: 200
+  sentence_boundary_regex: "(?<=[\\.!\\?])\\s+"
+
+retrieval:
+  top_k: 8
+  bm25_weight: 0.45
+  vector_weight: 0.55
+  min_score: 0.0
+  tie_break: vector_then_bm25
+  normalize_scores: true
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins: ["*"]
+  rate_limit: "5/minute"
+
+cache:
+  response_ttl_seconds: 3600
+  max_response_entries: 1000
+  embedding_cache_max_entries: 50000
+
+logging:
+  level: INFO
+  json: true
+
+data_dir: data
